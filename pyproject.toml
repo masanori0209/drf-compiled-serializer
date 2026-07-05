@@ -1,0 +1,37 @@
+[build-system]
+requires = ["maturin>=1.4,<2.0"]
+build-backend = "maturin"
+
+[project]
+name = "drf-compiled-serializer"
+version = "0.1.0"
+description = "Compile DRF ModelSerializer fields once, batch-serialize list reads with PyO3"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "masanori murakoshi" }]
+keywords = ["django", "djangorestframework", "serializer", "performance", "pyo3", "rust"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Framework :: Django",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Rust",
+]
+dependencies = [
+  "django>=5.0,<6.0",
+  "djangorestframework>=3.15,<4.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/masanori0209/drf-compiled-serializer"
+Repository = "https://github.com/masanori0209/drf-compiled-serializer"
+
+[tool.maturin]
+features = ["pyo3/extension-module"]
+module-name = "drf_compiled_rust"
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "bench.django_settings"
+pythonpath = ["."]

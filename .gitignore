@@ -1,0 +1,11 @@
+.venv/
+.media-build/
+.media-venv/
+__pycache__/
+*.py[cod]
+db.sqlite3
+reports/
+target/
+*.egg-info/
+dist/
+.pytest_cache/
